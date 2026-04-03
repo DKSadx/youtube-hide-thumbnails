@@ -1,0 +1,71 @@
+/* YouTube Hide — content styles */
+
+/* ---------------------------------------------------------------------------
+   Hide button (appears on thumbnail hover)
+   --------------------------------------------------------------------------- */
+
+.yh-hide-btn {
+  display: none; /* shown via renderer:hover rule below */
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 200;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.65);
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.yh-hide-btn:hover {
+  background: rgba(0, 0, 0, 0.9);
+}
+
+/* Show the button when hovering the parent renderer */
+ytd-rich-item-renderer:hover .yh-hide-btn,
+ytd-video-renderer:hover .yh-hide-btn,
+ytd-compact-video-renderer:hover .yh-hide-btn,
+ytd-grid-video-renderer:hover .yh-hide-btn {
+  display: flex;
+}
+
+/* ---------------------------------------------------------------------------
+   Overlay (applied to hidden video thumbnails)
+   --------------------------------------------------------------------------- */
+
+.yh-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 100;
+  background: rgba(0, 0, 0, 0.78);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.55);
+  cursor: pointer;
+  border-radius: inherit;
+  transition: color 0.15s;
+}
+
+.yh-overlay:hover {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* ---------------------------------------------------------------------------
+   Title blur (applied to title element of hidden videos)
+   --------------------------------------------------------------------------- */
+
+.yh-title-hidden {
+  filter: blur(5px);
+  user-select: none;
+  pointer-events: none;
+  transition: filter 0.15s;
+}
